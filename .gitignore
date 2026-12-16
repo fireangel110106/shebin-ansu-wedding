@@ -1,0 +1,42 @@
+# Environment variables and secrets (never commit real values)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# Other hosting providers' build output (this site uses GitHub Pages only)
+.vercel
+.netlify
+.next/
+out/
+dist/
+
+# Dependencies, caches and temporary files
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+Thumbs.db
+.DS_Store
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Local editor/tooling settings
+.vscode/
+.idea/
+
+# Local verification screenshots (not part of the published site)
+screenshots/

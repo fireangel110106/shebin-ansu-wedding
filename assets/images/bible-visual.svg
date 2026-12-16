@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 760" role="img" aria-label="Decorative vintage botanical illustration">
+  <g fill="none" stroke="#75484A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <path d="M300 740C292 570 274 430 226 304c-19-50-48-92-86-128"/>
+    <path d="M280 640c-58-8-96-40-108-92 58 8 96 40 108 92z"/>
+    <path d="M258 530c-58-18-90-58-92-112 58 18 90 58 92 112z"/>
+    <path d="M236 420c-52-28-76-74-66-128 52 28 76 74 66 128z"/>
+    <path d="M294 660c48-32 64-78 52-126-48 32-64 78-52 126z"/>
+    <path d="M272 548c44-36 56-80 36-126-44 36-56 80-36 126z"/>
+    <path d="M248 440c38-40 46-84 22-126-38 40-46 84-22 126z"/>
+    <path d="M214 300c-30 8-58 2-78-18 30-8 58-2 78 18z"/>
+  </g>
+  <g fill="#C7A0A0" fill-opacity=".28" stroke="#C7A0A0" stroke-width="2" opacity=".85">
+    <circle cx="122" cy="162" r="34"/>
+    <circle cx="172" cy="140" r="34"/>
+    <circle cx="154" cy="196" r="34"/>
+    <circle cx="106" cy="196" r="30"/>
+    <circle cx="176" cy="190" r="30"/>
+  </g>
+  <g fill="none" stroke="#B39A69" stroke-width="1.8" stroke-linecap="round" opacity=".75">
+    <path d="M410 620c-10-95 4-180 42-250"/>
+    <path d="M424 540c34-6 56-28 62-62-34 6-56 28-62 62z"/>
+    <path d="M414 450c-30-14-44-42-38-74 30 14 44 42 38 74z"/>
+    <path d="M450 372c25-22 34-52 24-84-25 22-34 52-24 84z"/>
+    <path d="M382 220c-3-24 8-44 28-54-3 24-8 44-28 54z"/>
+  </g>
+  <g fill="none" stroke="#A5A78D" stroke-width="1.6" opacity=".7">
+    <path d="M500 250c18-26 48-34 78-22-18 26-48 34-78 22z"/>
+    <path d="M500 250c-18-26-48-34-78-22 18 26 48 34 78 22z"/>
+    <path d="M500 250c-10 22-4 44 14 60 10-22 4-44-14-60z"/>
+  </g>
+</svg>

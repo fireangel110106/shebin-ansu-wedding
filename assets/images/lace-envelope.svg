@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="Ivory wedding envelope with symmetrical lace flaps and a gold wax seal">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fffdf7"/>
+      <stop offset=".52" stop-color="#f8f0e2"/>
+      <stop offset="1" stop-color="#eee0ca"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffef9"/>
+      <stop offset="1" stop-color="#efe4d2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#fff0b5"/>
+      <stop offset=".28" stop-color="#d5aa50"/>
+      <stop offset=".62" stop-color="#a9782c"/>
+      <stop offset="1" stop-color="#f5d47a"/>
+    </linearGradient>
+    <pattern id="paper-fiber" width="32" height="28" patternUnits="userSpaceOnUse">
+      <path d="M2 6h8m9 10h10M7 25h5M24 3h4" stroke="#b99c76" stroke-opacity=".12" stroke-width="1"/>
+      <circle cx="17" cy="4" r=".8" fill="#a88a67" fill-opacity=".16"/>
+      <circle cx="4" cy="19" r=".7" fill="#a88a67" fill-opacity=".14"/>
+    </pattern>
+    <pattern id="lace" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M21 2c-7 6-7 13 0 19 7-6 7-13 0-19Zm0 19c-7 6-7 13 0 19 7-6 7-13 0-19ZM2 21c6-7 13-7 19 0-6 7-13 7-19 0Zm19 0c6-7 13-7 19 0-6 7-13 7-19 0Z" fill="none" stroke="#b18c72" stroke-opacity=".63" stroke-width="1.15"/>
+      <circle cx="21" cy="21" r="2" fill="#bd9b7e" fill-opacity=".72"/>
+      <circle cx="2" cy="2" r="1.2" fill="#bd9b7e" fill-opacity=".65"/>
+      <circle cx="40" cy="2" r="1.2" fill="#bd9b7e" fill-opacity=".65"/>
+      <circle cx="2" cy="40" r="1.2" fill="#bd9b7e" fill-opacity=".65"/>
+      <circle cx="40" cy="40" r="1.2" fill="#bd9b7e" fill-opacity=".65"/>
+    </pattern>
+    <clipPath id="upper-flap">
+      <path d="M12 14 400 165 788 14v154L400 190 12 168Z"/>
+    </clipPath>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#705747" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <rect x="10" y="12" width="780" height="296" rx="12" fill="url(#paper)" stroke="#B9827D" stroke-width="2"/>
+    <rect x="13" y="15" width="774" height="290" rx="10" fill="url(#paper-fiber)" opacity=".72"/>
+    <path d="M14 303 400 139l386 164Z" fill="#f1e5d3" stroke="#D8AAA1" stroke-width="1.5"/>
+    <path d="M14 17 400 171 14 290Z" fill="url(#flap)" stroke="#C9918B" stroke-width="1.5"/>
+    <path d="M786 17 400 171 786 290Z" fill="url(#flap)" stroke="#C9918B" stroke-width="1.5"/>
+    <path d="M12 14 400 165 788 14v154L400 190 12 168Z" fill="url(#flap)" stroke="#B9827D" stroke-width="1.5"/>
+    <rect x="12" y="12" width="776" height="180" fill="url(#lace)" clip-path="url(#upper-flap)" opacity=".83"/>
+    <path d="M24 25c83 25 156 66 220 119 50 42 100 48 156 48" fill="none" stroke="#A66B71" stroke-opacity=".78" stroke-width="1.7"/>
+    <path d="M776 25c-83 25-156 66-220 119-50 42-100 48-156 48" fill="none" stroke="#A66B71" stroke-opacity=".78" stroke-width="1.7"/>
+    <path d="M28 34c18 1 24 11 18 23-6 11-18 12-25 3m39 4c18 1 24 11 18 23-6 11-18 12-25 3m40 5c18 1 24 11 18 23-6 11-18 12-25 3m43 5c18 1 24 11 18 23-6 11-18 12-25 3m45 5c18 1 24 11 18 23-6 11-18 12-25 3" fill="none" stroke="#A66B71" stroke-opacity=".76" stroke-width="1.5"/>
+    <path d="M772 34c-18 1-24 11-18 23 6 11 18 12 25 3m-39 4c-18 1-24 11-18 23 6 11 18 12 25 3m-40 5c-18-1-24 11-18 23 6 11 18 12 25 3m-43 5c-18-1-24 11-18 23 6 11 18 12 25 3m-45 5c-18-1-24 11-18 23 6 11 18 12 25 3" fill="none" stroke="#A66B71" stroke-opacity=".76" stroke-width="1.5"/>
+    <g fill="#fdf9f0" stroke="#A66B71" stroke-width="1.4" opacity=".92">
+      <path d="M114 72c-9-13 1-25 10-17 9-8 19 4 10 17-5 7-10 10-10 10s-5-3-10-10Z"/>
+      <path d="M185 116c-9-13 1-25 10-17 9-8 19 4 10 17-5 7-10 10-10 10s-5-3-10-10Z"/>
+      <path d="M686 72c-9-13 1-25 10-17 9-8 19 4 10 17-5 7-10 10-10 10s-5-3-10-10Z"/>
+      <path d="M615 116c-9-13 1-25 10-17 9-8 19 4 10 17-5 7-10 10-10 10s-5-3-10-10Z"/>
+    </g>
+    <g fill="none" stroke="#A66B71" stroke-width="1.5" stroke-linecap="round">
+      <path d="M116 81c-12 9-17 20-14 32m14-32c12 9 17 20 14 32m67 7c-12 9-17 20-14 32m14-32c12 9 17 20 14 32"/>
+      <path d="M684 81c12 9 17 20 14 32m-14-32c-12 9-17 20-14 32m-67 7c12 9 17 20 14 32m-14-32c-12 9-17 20-14 32"/>
+      <path d="M52 50c8-9 16-9 24 0m-24 0c8 9 16 9 24 0m92 40c8-9 16-9 24 0m-24 0c8 9 16 9 24 0"/>
+      <path d="M748 50c-8-9-16-9-24 0m24 0c-8 9-16 9-24 0m-92 40c-8-9-16-9-24 0m24 0c-8 9-16 9-24 0"/>
+    </g>
+    <g fill="#A66B71">
+      <circle cx="116" cy="81" r="2.3"/><circle cx="196" cy="125" r="2.3"/>
+      <circle cx="684" cy="81" r="2.3"/><circle cx="604" cy="125" r="2.3"/>
+      <circle cx="400" cy="194" r="2.2"/>
+    </g>
+    <circle cx="400" cy="132" r="108" fill="url(#gold)" stroke="#8f672d" stroke-width="4"/>
+    <circle cx="400" cy="132" r="96" fill="none" stroke="#ffedac" stroke-opacity=".9" stroke-width="2"/>
+    <circle cx="400" cy="132" r="82" fill="none" stroke="#8d6329" stroke-opacity=".72" stroke-width="1.8"/>
+    <path d="M400 102c-12-15-34-4-24 13 5 8 15 13 24 22 9-9 19-14 24-22 10-17-12-28-24-13Z" fill="none" stroke="#fff0bd" stroke-width="2" opacity=".9"/>
+    <text x="400" y="160" text-anchor="middle" fill="#fff3cd" font-family="Georgia,serif" font-size="24" letter-spacing="4">S &amp; A</text>
+  </g>
+</svg>

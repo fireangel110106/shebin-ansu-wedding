@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" role="img" aria-label="Placeholder frame for a photograph of the couple">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3E8D6"/>
+      <stop offset=".55" stop-color="#E8D7B9"/>
+      <stop offset="1" stop-color="#CDB693"/>
+    </linearGradient>
+    <pattern id="grain" width="60" height="60" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="11" r="1" fill="#75484A" opacity=".08"/>
+      <circle cx="43" cy="29" r=".8" fill="#4A382F" opacity=".07"/>
+      <circle cx="22" cy="51" r="1" fill="#B39A69" opacity=".12"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3E8D6" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#F3E8D6" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F3E8D6" stop-opacity=".85"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1120" fill="url(#bg)"/>
+  <rect width="900" height="1120" fill="url(#grain)"/>
+  <path d="M90 1030V330C90 175 222 55 450 55s360 120 360 275v700z" fill="#F6EEDF" fill-opacity=".45" stroke="#B39A69" stroke-width="3"/>
+  <path d="M118 1010V340C118 202 240 92 450 92s332 110 332 248v670" fill="none" stroke="#75484A" stroke-opacity=".45" stroke-width="1.5"/>
+  <g fill="none" stroke="#A5A78D" stroke-width="3" stroke-linecap="round" opacity=".65">
+    <path d="M150 880c40-120 95-210 175-275"/>
+    <path d="M750 880c-40-120-95-210-175-275"/>
+    <path d="M205 745c-35-20-52-55-45-95 38 20 55 55 45 95z"/>
+    <path d="M695 745c35-20 52-55 45-95-38 20-55 55-45 95z"/>
+  </g>
+  <g fill="#C7A0A0" fill-opacity=".35" stroke="#C7A0A0" stroke-width="2" opacity=".7">
+    <circle cx="160" cy="600" r="18"/><circle cx="190" cy="580" r="18"/><circle cx="178" cy="620" r="18"/>
+    <circle cx="740" cy="600" r="18"/><circle cx="710" cy="580" r="18"/><circle cx="722" cy="620" r="18"/>
+  </g>
+  <rect y="760" width="900" height="360" fill="url(#fade)"/>
+  <text x="450" y="960" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-style="italic" fill="#75484A">[ Couple photograph to be added ]</text>
+  <text x="450" y="1005" text-anchor="middle" font-family="Georgia,serif" font-size="16" letter-spacing="6" fill="#8A7664">SHEBIN &amp; ANSU</text>
+</svg>
