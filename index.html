@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=42">
+  <link rel="stylesheet" href="assets/css/styles.css?v=44">
 </head>
 <body>
 
@@ -119,20 +119,18 @@
 
   <!-- ============ Opening invitation ============ -->
   <div id="opening" class="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
+    <h1 id="opening-title" class="sr-only">We're getting married — SHEBIN &amp; ANSU</h1>
     <div class="opening-stage">
-      <div class="opening-composition">
-        <div class="opening-copy">
-          <p class="opening-kicker">We're getting married</p>
-          <h1 id="opening-title" class="opening-names">SHEBIN <span>&amp;</span> ANSU</h1>
-        </div>
-        <img class="opening-couple" src="assets/images/ansu-and-shebin-cutout.png"
-             alt="Shebin and Ansu smiling at one another in their wedding attire" width="568" height="627" decoding="async" fetchpriority="high">
-        <figure class="opening-envelope">
-          <img class="opening-envelope-art" src="assets/images/burgundy-envelope.png"
-               alt="" width="586" height="227" decoding="async">
-          <button id="seal-button" class="wax-seal" type="button"
-                  aria-label="Open Shebin and Ansu's wedding invitation"></button>
-        </figure>
+      <div class="opening-canvas">
+        <picture aria-hidden="true">
+          <source media="(max-width: 900px), (max-aspect-ratio: 1/1)"
+                  srcset="assets/images/wedding-hero-mobile.webp"
+                  width="1030" height="1638">
+          <img class="opening-hero-image" src="assets/images/wedding-hero.webp"
+               alt="" width="1791" height="878" decoding="async" fetchpriority="high">
+        </picture>
+        <button id="seal-button" class="wax-seal" type="button"
+                aria-label="Open Shebin and Ansu's wedding invitation"></button>
       </div>
     </div>
   </div>
@@ -207,7 +205,7 @@
                letter-spacing, so the capital S and capital A are typographic twins. -->
           <h2 id="hero-heading" class="hero-heading" aria-label="SHEBIN and ANSU">
             <span class="hero-name" data-reveal style="--delay:.25s">SHEBIN</span>
-            <span class="hero-amp" data-reveal style="--delay:.4s">&amp;</span>
+            <span class="hero-amp" data-reveal style="--delay:.4s" aria-hidden="true">&amp;</span>
             <span class="hero-name" data-reveal style="--delay:.55s">ANSU</span>
           </h2>
 
@@ -317,8 +315,6 @@
           </div>
         </div>
       </div>
-
-      <p class="translation-note" data-reveal>Scripture quotations are from the English Standard Version (ESV).</p>
     </section>
 
     <!-- ============ Countdown ============ -->
@@ -397,7 +393,7 @@
                   <p class="family-parents">Manoj Abraham and Tezy Manoj</p>
                   <address class="family-address">
                     Shivam Residency-II, Flat No. 202,<br>
-                    Panchavaty, Jamnagar &ndash; 361002.
+                    Panchavaty, Jamnagar, Gujarat &ndash; 361002.
                   </address>
                 </article>
               </div>
@@ -623,9 +619,9 @@
 
         <figure class="reception-photo">
           <div class="reception-photo-inner">
-            <img src="assets/images/hotel-vijan-mahal.png"
+            <img src="assets/images/hotel-vijan-mahal.jpg"
                  alt="Hotel Vijan Mahal, Jabalpur"
-                 loading="lazy" decoding="async" width="273" height="278">
+                 loading="lazy" decoding="async" width="980" height="492">
           </div>
           <figcaption>Hotel Vijan Mahal</figcaption>
         </figure>
@@ -638,18 +634,18 @@
           <p class="reception-date">3rd May</p>
           <p class="reception-time">7:30 PM</p>
           <p class="reception-venue">Hotel Vijan Mahal</p>
-          <p class="reception-address">114/2 and 107, Mandla - Jabalpur Road, Tilhari, Jabalpur, Madhya Pradesh 482020, India.</p>
+          <p class="reception-address">114/2 and 107, Mandla Road, Tilhari, Jabalpur, Madhya Pradesh 482020, India.</p>
         </div>
 
         <div class="reception-actions">
           <a class="button-outline" href="#reception-map">View map</a>
-          <a class="button-solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Vijan%20Mahal%2C%20114%2F2%20and%20107%2C%20Mandla%20-%20Jabalpur%20Road%2C%20Tilhari%2C%20Jabalpur%2C%20Madhya%20Pradesh%20482020%2C%20India" target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="button-solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Vijan%20Mahal%2C%20114%2F2%20and%20107%2C%20Mandla%20Road%2C%20Tilhari%2C%20Jabalpur%2C%20Madhya%20Pradesh%20482020%2C%20India" target="_blank" rel="noopener noreferrer">Get Directions</a>
         </div>
       </div>
 
       <div id="reception-map" class="map-frame reception-map" data-reveal style="--delay:.1s">
         <iframe title="Map to Hotel Vijan Mahal, Jabalpur"
-                src="https://www.google.com/maps?q=Hotel%20Vijan%20Mahal%2C%20114%2F2%20and%20107%2C%20Mandla%20-%20Jabalpur%20Road%2C%20Tilhari%2C%20Jabalpur%2C%20Madhya%20Pradesh%20482020%2C%20India&amp;output=embed"
+                src="https://www.google.com/maps?q=Hotel%20Vijan%20Mahal%2C%20114%2F2%20and%20107%2C%20Mandla%20Road%2C%20Tilhari%2C%20Jabalpur%2C%20Madhya%20Pradesh%20482020%2C%20India&amp;output=embed"
                 loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </section>
