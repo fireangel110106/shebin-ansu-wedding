@@ -756,9 +756,13 @@ body.is-open .site-header { opacity: 1; pointer-events: auto; transform: none; }
   transform: rotate(-14deg);
 }
 
+/* One centred flex row sized to the natural width of SHEBIN, & and ANSU, so
+   the unequal name widths cannot overflow equal grid tracks or shift the
+   heading off the card's centre line. */
 .hero-heading {
   margin: .7rem auto .2rem;
-  width: min(100%, 8.8em);
+  width: max-content;
+  max-width: 100%;
   font-family: var(--font-name);
   font-weight: 400;
   font-size: clamp(2.8rem, 7.2vw, 6.2rem);
@@ -766,16 +770,15 @@ body.is-open .site-header { opacity: 1; pointer-events: auto; transform: none; }
   letter-spacing: 0;
   color: var(--burgundy);
   text-shadow: 0 1px 0 rgba(255, 253, 252, .7), 0 8px 20px rgba(121, 80, 77, .12);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: flex;
+  flex-wrap: nowrap;
   align-items: baseline;
+  justify-content: center;
   column-gap: clamp(.18em, 1.2vw, .42em);
   white-space: nowrap;
 }
 .hero-name, .hero-amp { display: block; text-transform: none; }
-.hero-name { line-height: 1; min-width: 0; }
-.hero-name:first-of-type { justify-self: end; text-align: right; }
-.hero-name:last-of-type { justify-self: start; text-align: left; }
+.hero-name { line-height: 1; }
 .hero-amp {
   font-family: var(--font-name);
   font-size: .52em;
@@ -783,9 +786,6 @@ body.is-open .site-header { opacity: 1; pointer-events: auto; transform: none; }
   color: var(--gold);
   margin: 0;
   line-height: 1;
-  justify-self: center;
-  text-align: center;
-  min-width: 0.8em;
 }
 .hero-divider { margin: .8rem auto; }
 .hero-divider--small { width: min(180px, 45%); opacity: .5; }
@@ -2152,7 +2152,7 @@ body.has-heart-cursor [contenteditable="true"] { cursor: text !important; }
   .hero-content { margin-top: -2.9rem; padding: 1rem .2rem .2rem; }
   .postage-stamp { width: 54px; top: 10px; right: 10px; transform: rotate(6deg); }
   .postmark { width: 42px; height: 42px; left: -18px; bottom: 10px; font-size: .36rem; }
-  .hero-heading { font-size: clamp(2rem, 10.2vw, 3.8rem); width: min(100%, 8.6em); column-gap: clamp(.12em, 2vw, .22em); }
+  .hero-heading { font-size: clamp(1.9rem, 9.6vw, 3.8rem); column-gap: clamp(.12em, 2vw, .22em); }
   .hero-divider { margin: .6rem auto; }
   .hero-copy { font-size: 1.05rem; }
   .scroll-cue { margin-top: .9rem; }
