@@ -464,47 +464,33 @@ h2 {
   filter: drop-shadow(0 32px 64px rgba(121, 80, 77, .3)) blur(1.5px);
 }
 
-/* Portrait/mobile: dedicated portrait composition built from the supplied
-   artwork. The canvas follows the artwork's exact aspect ratio and covers the
-   safe viewport, so there are no blurred extension bands and the gold seal
-   stays aligned to its hit area on every phone size. */
+/* Mobile/portrait: supplied 941x1672 portrait artwork, shown in full without
+   cropping or distortion. The canvas follows the artwork's exact aspect ratio
+   and fits inside the safe viewport on phones, tablets and in landscape, with a
+   matching blush wash around it and 100svh/100dvh handling for mobile browsers. */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .opening::before {
-    background: linear-gradient(180deg, #f9ebe1 0%, #f5dbcf 38%, #ecc6b8 74%, #d8a294 100%);
+    background: linear-gradient(180deg, #e6a0a0 0%, #e6a0a0 9%, #f0c8bf 38%, #e8b9a6 68%, #b9715f 91%, #b9715f 100%);
     filter: none;
     opacity: 1;
   }
   .opening-canvas {
     left: calc(50% + (env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) / 2);
     top: calc(50% + (env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) / 2);
-    width: max(calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
-               calc((100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1000 / 2160));
-    width: max(calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
-               calc((100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1000 / 2160));
-    width: max(calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
-               calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1000 / 2160));
-    aspect-ratio: 1000 / 2160;
+    width: min(calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
+               calc((100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 941 / 1672));
+    width: min(calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
+               calc((100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 941 / 1672));
+    width: min(calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
+               calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 941 / 1672));
+    aspect-ratio: 941 / 1672;
   }
-  /* Measured from wedding-hero-mobile.webp: seal center (50.27%, 78.98%),
-     diameter 15.9% of canvas width. */
+  /* Measured from wedding-hero-mobile.webp: seal center (50.27%, 78.11%),
+     diameter ~21.2% of canvas width. */
   .wax-seal {
     left: 50.27%;
-    top: 78.98%;
-    width: 15.9%;
-  }
-}
-
-/* Wider portrait tablets: show the whole portrait composition without
-   cropping the couple or the envelope; the matching warm wash fills the sides. */
-@media (min-aspect-ratio: 11/20) and (max-width: 900px),
-       (min-aspect-ratio: 11/20) and (max-aspect-ratio: 1/1) {
-  .opening-canvas {
-    width: min(calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
-               calc((100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1000 / 2160));
-    width: min(calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
-               calc((100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1000 / 2160));
-    width: min(calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
-               calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1000 / 2160));
+    top: 78.11%;
+    width: 21.2%;
   }
 }
 
