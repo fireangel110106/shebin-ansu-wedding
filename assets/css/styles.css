@@ -1106,7 +1106,22 @@ h2.script-heading {
   place-items: center;
   color: var(--dusty-rose);
 }
-.family-window-crest svg { width: 58%; height: 58%; opacity: .75; }
+.family-window-crest-mark {
+  font-family: var(--font-display);
+  font-size: clamp(.66rem, 1.05vw, .84rem);
+  font-weight: 600;
+  letter-spacing: .09em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--rose-deep);
+  text-shadow: 0 1px 0 rgba(255, 253, 252, .9);
+}
+.family-window-crest-mark i {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--dusty-rose);
+  padding: 0 .03em;
+}
 .family-window-inner {
   position: relative;
   overflow: hidden;
@@ -2343,6 +2358,15 @@ body.has-heart-cursor [contenteditable="true"] { cursor: text !important; }
   line-height: 1;
   min-width: 0.8em;
 }
+.final-invitation-hosts {
+  margin: .6rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(.98rem, 1.6vw, 1.22rem);
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--rose-deep);
+  text-shadow: 0 1px 10px rgba(255, 253, 252, .85);
+}
 
 @media (max-width: 700px) {
   .final-invitation { padding: 3.8rem 1rem 3.2rem; }
@@ -2360,4 +2384,148 @@ body.has-heart-cursor [contenteditable="true"] { cursor: text !important; }
 @media (prefers-reduced-motion: reduce) {
   .family-window-monogram { animation: none !important; transition: none !important; }
   .family-shutter-face { transition: none !important; }
+}
+/* ---------- Families: restored vintage window with vertical scroll stages ---------- */
+/* .section uses overflow:hidden for decorative branches; clip preserves edge
+   clipping without creating a scroll container that breaks position:sticky. */
+.family-section { overflow: clip; }
+
+.family-scroll-track {
+  position: relative;
+  margin: 0;
+}
+.family-scroll-sticky {
+  position: sticky;
+  top: clamp(12px, 3vh, 40px);
+}
+
+/* Keep the original decorative inner clipping without blocking sticky. */
+.family-window-inner,
+.family-window-card { overflow: clip; }
+.family-window-card.paper-panel {
+  padding: clamp(2.2rem, 4vw, 3.4rem) clamp(1rem, 2.8vw, 2.4rem);
+}
+
+/* One window, three successive pages inside it. */
+.family-stages {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(320px, 46vw, 440px);
+}
+.family-stage {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .35rem .25rem;
+}
+.family-grandparents {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  max-width: 34ch;
+  margin: 0 auto;
+}
+.family-grandparents .family-parents {
+  max-width: none;
+  font-size: clamp(1.02rem, 1.7vw, 1.36rem);
+}
+.family-stage-ornament {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: .25rem 0;
+  color: var(--gold);
+  opacity: .72;
+}
+.family-block > .family-stage-ornament::before,
+.family-block > .family-stage-ornament::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: clamp(24px, 6vw, 52px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 130, 125, .45));
+}
+.family-block > .family-stage-ornament::before { right: calc(100% + 10px); }
+.family-block > .family-stage-ornament::after { left: calc(100% + 10px); transform: scaleX(-1); }
+.family-stage-ornament svg { width: 100%; height: 100%; display: block; }
+
+.family-stage-dots {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: .7rem;
+  justify-content: center;
+  gap: .55rem;
+  pointer-events: none;
+}
+.family-scroll-track.has-scroll-stages .family-stage-dots { display: flex; }
+.family-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(185, 130, 125, .5);
+  background: transparent;
+  transition: background-color .35s ease, transform .35s ease;
+}
+.family-dot.is-active {
+  background: var(--dusty-rose);
+  transform: scale(1.15);
+}
+
+/* Default/no-JS: all three stages readable in normal document flow. */
+.family-scroll-track:not(.has-scroll-stages) .family-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+/* JS-enhanced scroll-controlled transitions (same window frame throughout). */
+.family-scroll-track.has-scroll-stages {
+  min-height: calc(clamp(470px, 66vh, 650px) + clamp(12px, 3vh, 40px) + var(--family-stage-count, 3) * clamp(200px, 36vh, 340px));
+}
+.family-scroll-track.has-scroll-stages .family-stage {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .72s cubic-bezier(.22,.8,.2,1), transform .72s cubic-bezier(.22,.8,.2,1);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.family-scroll-track.has-scroll-stages .family-stage.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.family-scroll-track.has-scroll-stages .family-stage.is-past {
+  opacity: 0;
+  transform: translateY(-26px);
+}
+
+/* Reduced motion: show all three stages stacked in the restored window. */
+@media (prefers-reduced-motion: reduce) {
+  .family-scroll-track.has-scroll-stages { min-height: auto; }
+  .family-scroll-sticky { position: static; top: auto; }
+  .family-scroll-track.has-scroll-stages .family-stages {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+  }
+  .family-stage, .family-stage.is-past {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+    transition: none !important;
+  }
+  .family-stage-dots { display: none !important; }
+}
+
+@media (max-width: 560px) {
+  .family-window-card.paper-panel { padding: 1.9rem .85rem 2.2rem; }
+  .family-stages { min-height: 290px; }
+  .family-grandparents .family-parents { font-size: 1.02rem; }
 }

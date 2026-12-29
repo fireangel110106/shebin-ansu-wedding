@@ -269,27 +269,36 @@
      --------------------------------------------------------- */
   function initFamilyWindow() {
     const win = document.querySelector('.family-window');
-    if (!win) return;
+    const tracks = $$('[data-family-track]');
+    if (!win || !tracks.length) return;
+
+    // Reduced motion / no-JS-safe fallback: keep all stages visible (CSS default).
+    if (motionQuery.matches) return;
+
     const handle = win.querySelector('.family-window-monogram');
-
-    // No-JS/default: content visible and shutters hidden. Reduced motion: keep content visible.
-    if (motionQuery.matches || !('IntersectionObserver' in window)) {
-      return;
-    }
-
+    const stagesWrap = win.querySelector('.family-stages');
+    const stageStep = function () {
+      return Math.max(190, Math.min(340, Math.round(window.innerHeight * 0.36)));
+    };
+    // Give the final (bride) stage 1.5x an ordinary stage's scroll interval.
+    const lastStageFactor = 1.5;
     let opened = false;
+    const onOpenCallbacks = [];
     const openWindow = function () {
       if (opened) return;
       opened = true;
+      if (handle) handle.disabled = true;
       win.classList.add('is-opening');
+      onOpenCallbacks.forEach(function (cb) { cb(); });
       // Let the S&A "handle pull" read before shutters swing open.
       window.setTimeout(function () {
         win.classList.add('is-open');
+        if (stagesWrap) stagesWrap.removeAttribute('aria-hidden');
       }, 850);
     };
 
     win.classList.add('window-animate'); // starts closed (shutters cover content)
-
+    if (stagesWrap) stagesWrap.setAttribute('aria-hidden', 'true');
     if (handle) {
       handle.addEventListener('click', function (e) {
         e.preventDefault();
@@ -297,15 +306,104 @@
       });
     }
 
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        openWindow();
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+    // Open automatically once when the visitor scrolls to the window.
+    if ('IntersectionObserver' in window) {
+      const openObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          openWindow();
+          openObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+      const frame = win.querySelector('.family-window-frame');
+      openObserver.observe(frame || win);
+    }
 
-    observer.observe(win);
+    tracks.forEach(function (track) {
+      const stages = $$('.family-stage', track);
+      const dots = $$('.family-dot', track);
+      if (stages.length < 2) return;
+
+      track.style.setProperty('--family-stage-count', String(stages.length));
+      track.classList.add('has-scroll-stages');
+
+      const sticky = track.querySelector('.family-scroll-sticky');
+      const stickyTop = function () {
+        return sticky ? (parseFloat(window.getComputedStyle(sticky).top) || 0) : 0;
+      };
+      // Scroll progress starts where the visitor was when they opened the window,
+      // so opening always reveals Stage 1 without moving the page.
+      let origin = 0;
+      const sizeTrack = function () {
+        if (!sticky) return;
+        const step = stageStep();
+        const baseTravel = (stages.length - 1) * step;
+        // The uniform stage split already gives the final stage step / 2 of scroll;
+        // add the remaining dwell so it lasts lastStageFactor * step.
+        const extra = Math.max(0, (lastStageFactor - 0.5) * step);
+        track.style.minHeight = (sticky.offsetHeight + stickyTop() + origin + baseTravel + extra) + 'px';
+      };
+
+      let current = -1;
+      const setActive = function (index) {
+        if (index === current) return;
+        current = index;
+        stages.forEach(function (stage, i) {
+          stage.classList.toggle('is-active', i === index);
+          stage.classList.toggle('is-past', i < index);
+        });
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('is-active', i === index);
+        });
+      };
+
+      const update = function () {
+        if (!opened) { setActive(0); return; }
+        const rect = track.getBoundingClientRect();
+        const stickyHeight = sticky ? sticky.offsetHeight : rect.height;
+        const offset = stickyTop();
+        const step = stageStep();
+        const travel = Math.max(1, rect.height - stickyHeight - offset - origin);
+        const scrolled = Math.min(Math.max(-rect.top - origin, 0), travel);
+        let index = 0;
+        for (let i = 1; i < stages.length; i++) {
+          if (scrolled >= (i - 0.5) * step) index = i;
+        }
+        setActive(index);
+      };
+
+      onOpenCallbacks.push(function () {
+        const rect = track.getBoundingClientRect();
+        const stickyHeight = sticky ? sticky.offsetHeight : rect.height;
+        origin = Math.min(Math.max(-rect.top, 0), Math.max(0, rect.height - stickyHeight - stickyTop()));
+        sizeTrack();
+        setActive(0);
+        update();
+      });
+
+      sizeTrack();
+      setActive(0);
+      let ticking = false;
+      const onScroll = function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          update();
+          ticking = false;
+        });
+      };
+      const onResize = function () {
+        sizeTrack();
+        onScroll();
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(onResize).catch(function () {});
+      }
+      update();
+    });
   }
 
   function initScrollEffects() {
