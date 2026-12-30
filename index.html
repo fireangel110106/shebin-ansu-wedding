@@ -213,7 +213,7 @@
 
           <p class="hero-copy" data-reveal style="--delay:.8s">
             The pleasure of your company is requested<br>
-            as we celebrate a love made to last.
+            as we celebrate the beginning of our forever
           </p>
 
           <a class="scroll-cue" href="#date-reveal" data-reveal style="--delay:1s">
@@ -373,13 +373,32 @@
                   <svg class="panel-corner panel-corner--br" aria-hidden="true"><use href="#orn-corner"></use></svg>
 
                   <div class="family-stages">
-                    <div class="family-stage is-active" data-family-stage="0">
+                    <div class="family-stage family-stage--intro is-active" data-family-stage="0">
+                      <article class="family-intro" aria-label="Illustrated portrait of the groom's parents">
+                        <div class="family-intro-scene">
+                          <div class="family-intro-clouds" aria-hidden="true">
+                            <span class="intro-cloud intro-cloud--left"></span>
+                            <span class="intro-cloud intro-cloud--right"></span>
+                            <span class="intro-cloud intro-cloud--base"></span>
+                          </div>
+                          <svg class="family-intro-floral family-intro-floral--left" aria-hidden="true"><use href="#orn-branch"></use></svg>
+                          <svg class="family-intro-floral family-intro-floral--right" aria-hidden="true"><use href="#orn-branch"></use></svg>
+                          <span class="family-intro-petal family-intro-petal--1" aria-hidden="true"><svg><use href="#orn-petal"></use></svg></span>
+                          <span class="family-intro-petal family-intro-petal--2" aria-hidden="true"><svg><use href="#orn-petal"></use></svg></span>
+                          <span class="family-intro-petal family-intro-petal--3" aria-hidden="true"><svg><use href="#orn-petal"></use></svg></span>
+                          <img class="family-intro-image" src="assets/images/photo-of-parents-no-names.png"
+                               alt="Illustrated portrait of the groom's parents" width="1024" height="1536" decoding="async">
+                        </div>
+                      </article>
+                    </div>
+
+                    <div class="family-stage" data-family-stage="1">
                       <article class="family-block" aria-labelledby="groom-name">
                         <p class="family-role">The Groom</p>
                         <h3 id="groom-name" class="family-name">SHEBIN</h3>
                         <p class="family-relation">Son of</p>
                         <span class="family-stage-ornament" aria-hidden="true"><svg><use href="#orn-rose"></use></svg></span>
-                        <p class="family-parents">Mrs. Bindu S Joseph and Mr. Sajan Joseph</p>
+                        <p class="family-parents"><span class="family-name-nowrap">Mrs. Bindu S Joseph</span> and <span class="family-name-nowrap">Mr. Sajan Joseph</span></p>
                         <address class="family-address">
                           B-42, Aastha Residency, Hathital,<br>
                           Jabalpur, Madhya Pradesh &ndash; 482001.
@@ -387,26 +406,26 @@
                       </article>
                     </div>
 
-                    <div class="family-stage" data-family-stage="1">
+                    <div class="family-stage" data-family-stage="2">
                       <article class="family-block" aria-label="Groom's grandparents">
                         <p class="family-role">The Groom</p>
                         <p class="family-name" aria-hidden="true">SHEBIN</p>
                         <p class="family-relation">Grandson of</p>
                         <div class="family-grandparents">
-                          <p class="family-parents">Late Mr. K.A Joseph and Late Mrs. Mary Joseph</p>
+                          <p class="family-parents"><span class="family-name-nowrap">Late Mr. K.A Joseph</span> and <span class="family-name-nowrap">Late Mrs. Mary Joseph</span></p>
                           <span class="family-stage-ornament" aria-hidden="true"><svg><use href="#orn-rose"></use></svg></span>
-                          <p class="family-parents">Mr. Kuruvilla Mathai and Mrs. Annamma Mathai</p>
+                          <p class="family-parents"><span class="family-name-nowrap">Mr. Kuruvilla Mathai</span> and <span class="family-name-nowrap">Mrs. Annamma Mathai</span></p>
                         </div>
                       </article>
                     </div>
 
-                    <div class="family-stage" data-family-stage="2">
+                    <div class="family-stage" data-family-stage="3">
                       <article class="family-block" aria-labelledby="bride-name">
                         <p class="family-role">The Bride</p>
                         <h3 id="bride-name" class="family-name">ANSU</h3>
                         <p class="family-relation">Daughter of</p>
                         <span class="family-stage-ornament" aria-hidden="true"><svg><use href="#orn-rose"></use></svg></span>
-                        <p class="family-parents">Mr. Manoj Abraham and Mrs. Tezy Manoj</p>
+                        <p class="family-parents"><span class="family-name-nowrap">Mrs. Tezy Manoj</span> and <span class="family-name-nowrap">Mr. Manoj Abraham</span></p>
                         <address class="family-address">
                           Shivam Residency-II, Flat No. 202,<br>
                           Panchwati, Jamnagar, Gujarat &ndash; 361002.
@@ -450,6 +469,7 @@
 
                 <div class="family-stage-dots" aria-hidden="true">
                   <span class="family-dot is-active"></span>
+                  <span class="family-dot"></span>
                   <span class="family-dot"></span>
                   <span class="family-dot"></span>
                 </div>
@@ -619,8 +639,7 @@
         </div>
 
         <div class="orbit-center" aria-hidden="true">
-          <svg><use href="#orn-rose"></use></svg>
-          <span>S &amp; A</span>
+          <span class="orbit-center-monogram">S <i>&amp;</i> A</span>
           <small>always &amp; always</small>
         </div>
       </div>
@@ -658,6 +677,7 @@
           <p class="reception-date">3rd May</p>
           <p class="reception-time">7:30 PM</p>
           <p class="reception-venue">Hotel Vijan Mahal</p>
+          <p class="reception-ceremony">Anand Karaj</p>
           <p class="reception-address">114/2 and 107, Mandla Road, Tilhari, Jabalpur, Madhya Pradesh 482020, India.</p>
         </div>
 
@@ -701,7 +721,11 @@
         <svg class="divider final-divider final-divider--small" aria-hidden="true" data-reveal style="--delay:.56s"><use href="#orn-divider"></use></svg>
 
         <p class="final-invitation-closing" data-reveal style="--delay:.68s">With warm regards,</p>
-        <p class="final-invitation-hosts" data-reveal style="--delay:.82s">Binesa Sajan Joseph and relatives</p>
+        <div class="final-invitation-signature" data-reveal style="--delay:.82s">
+          <span class="final-invitation-signature-name">Binesa Sajan Joseph</span>
+          <span class="final-invitation-signature-amp">&amp;</span>
+          <span class="final-invitation-signature-role">Relatives</span>
+        </div>
       </div>
     </section>
 
